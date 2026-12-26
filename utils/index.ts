@@ -44,18 +44,15 @@ export const deleteSearchParams = (type: string) => {
 export async function fetchCars(filters: FilterProps) {
   const { manufacturer, year, model, limit, fuel } = filters;
 
-  const headers: HeadersInit = {
-    "X-RapidAPI-Key": 'eefee5e847msh115bc8c27dd757cp16e83cjsnc190781f7b94',
-    "X-RapidAPI-Host": 'cars-by-api-ninjas.p.rapidapi.com',
-  };
+  const query = new URLSearchParams({
+    make: manufacturer,
+    year: String(year),
+    model,
+    limit: String(limit),
+    fuel_type: fuel,
+  });
 
-  const response = await fetch(
-    `https://cars-by-api-ninjas.p.rapidapi.com/v1/cars?make=${manufacturer}&year=${year}&model=${model}&limit=${limit}&fuel_type=${fuel}`,
-    {
-      headers: headers,
-    }
-  );
-
+  const response = await fetch(`/api/cars?${query}`);
   const result = await response.json();
   return result;
 }
